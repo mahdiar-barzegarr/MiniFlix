@@ -32,7 +32,7 @@ fun NavigationSetup() {
             arguments = listOf(
                 navArgument("0") {
                     type = NavType.StringType
-                    defaultValue = 0
+                    defaultValue = "0"
                 }
             )
         ) {

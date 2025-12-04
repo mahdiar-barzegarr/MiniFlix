@@ -29,12 +29,15 @@ import androidx.navigation.NavController
 import androidx.tv.material3.Text
 import ir.company.tvapp.data.local.FakeData
 import ir.company.tvapp.data.local.Movie
+import ir.company.tvapp.navigation.Screens
 
 @Composable
 fun HomeScreen(navController: NavController) {
-    Column (
-        modifier = Modifier.fillMaxSize().background(Color.Black)
-    ){
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+    ) {
         Text(
             "Netflix Originals",
             fontSize = 26.sp,
@@ -43,14 +46,14 @@ fun HomeScreen(navController: NavController) {
             color = Color.White
         )
 
-        MovieRow(FakeData.sampleMovies){
-
+        MovieRow(FakeData.sampleMovies) { id ->
+            navController.navigate(Screens.Movie.paramsWithArgs(id.toString()))
         }
     }
 }
 
 @Composable
-fun MovieRow(movies: List<Movie>, onClick: (Movie) -> Unit) {
+fun MovieRow(movies: List<Movie>, onClick: (Int) -> Unit) {
 
     LazyRow(
         modifier = Modifier
@@ -72,7 +75,7 @@ fun MovieRow(movies: List<Movie>, onClick: (Movie) -> Unit) {
                     .onFocusChanged {
                         isFocused = it.isFocused
                     }
-                    .clickable { onClick(movies[it]) }
+                    .clickable { onClick(movie.id) }
                     .border(2.dp, if (isFocused) Color.Red else Color.Transparent)
                     .size(210.dp, 340.dp)
             ) {
