@@ -9,7 +9,7 @@ object FakeData {
         Movie(
             id = 1,
             title = "Movie One",
-            imageUrl = R.drawable.one,
+            imageUrl = R.drawable.four,
             videoUrl = "https://trailer.uptvs.com/trailer/Breathe-Into-the-Shadows-Trailer.mp4"
         ),
         Movie(

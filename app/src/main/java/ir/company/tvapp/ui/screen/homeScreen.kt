@@ -7,11 +7,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +41,7 @@ fun HomeScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
+            .verticalScroll(rememberScrollState())
     ) {
         Text(
             "Netflix Originals",
@@ -49,7 +54,26 @@ fun HomeScreen(navController: NavController) {
         MovieRow(FakeData.sampleMovies) { id ->
             navController.navigate(Screens.Movie.paramsWithArgs(id.toString()))
         }
+
+        Spacer(Modifier.height(12.dp))
+
+        Spacer(
+            modifier = Modifier.fillMaxWidth().height(1.dp).background(Color.DarkGray)
+        )
+
+        Text(
+            "Popular in Netflix",
+            fontSize = 26.sp,
+            modifier = Modifier.padding(top = 16.dp, start = 16.dp, bottom = 8.dp),
+            fontWeight = FontWeight.Bold,
+            color = Color.White
+        )
+
+        MovieRow(FakeData.sampleMovies.reversed()) { id ->
+            navController.navigate(Screens.Movie.paramsWithArgs(id.toString()))
+        }
     }
+
 }
 
 @Composable
